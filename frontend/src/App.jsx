@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import ReactMarkdown from 'react-markdown'
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 function App() {
   // PROFILE & SETTINGS
@@ -144,7 +144,7 @@ const [activeChatId, setActiveChatId] = useState(
   const [backendStatus, setBackendStatus] = useState('Checking...')
 
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/')
+    fetch(`${API_URL}/`)
       .then(response => {
         if (!response.ok) {
           throw new Error('Backend request failed')
