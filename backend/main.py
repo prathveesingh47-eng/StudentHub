@@ -16,6 +16,15 @@ client = genai.Client(api_key=GEMINI_API_KEY)
 
 
 app = FastAPI(title="StudentHub API")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://student-lvgmdcvdx-acme-3ca2.vercel.app"
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
