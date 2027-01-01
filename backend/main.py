@@ -15,25 +15,20 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 client = genai.Client(api_key=GEMINI_API_KEY)
 
 
-app = FastAPI(title="StudentHub API")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "https://student-hub-nine-amber.vercel.app"
-    allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
 
 
 # CORS Configuration
+app = FastAPI(title="StudentHub API")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
-    allow_credentials=True,
+    allow_origins=[
+        "https://student-hub-nine-amber.vercel.app"
+    ],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
