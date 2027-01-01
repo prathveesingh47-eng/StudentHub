@@ -19,8 +19,7 @@ app = FastAPI(title="StudentHub API")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://student-lvgmdcvdx-acme-3ca2.vercel.app"
-    ],
+        "https://student-hub-nine-amber.vercel.app"
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
